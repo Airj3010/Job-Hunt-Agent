@@ -1,0 +1,48 @@
+﻿# What to look for. Edit freely.
+min_score: 65            # digest + `list` show jobs scoring at least this
+max_age_days: 45         # skip postings older than this (when the source reports a date)
+max_scores_per_run: 250  # cap LLM calls per morning run
+
+# Cheap filters applied before any LLM call (case-insensitive, whole words).
+filters:
+  # Role types to keep. Any of: thesis, phd, working_student, internship, graduate_trainee, entry_level, other
+  # Leave empty to keep everything; `list --type ...` / `prefill --top N --type ...` narrow it further.
+  job_types: [thesis, internship, graduate_trainee]
+  countries: [germany]   # expands to Germany/Deutschland + German cities and states (jobhunt/geo.py)
+  locations: []          # extra places, e.g. ["remote", "emea", "europe"]
+  # Your field: a job must mention at least one of these in its title or description.
+  keywords: ["big data", "data engineering", "data engineer", "data science", "data scientist", "data analytics",
+             "machine learning", "deep learning", "artificial intelligence", "kÃ¼nstliche intelligenz", ki, ai,
+             "generative ai", llm, nlp, "computer vision", mlops, spark, hadoop, kafka, databricks, python,
+             informatik, "computer science", software, "wirtschaftsinformatik"]
+  title_exclude: [senior, lead, principal, head, director, schulpraktikum, "schÃ¼lerpraktikum", ausbildung, fos, fachoberschule]
+  description_exclude: []
+
+# Where to look.
+#   arbeitsagentur  -> Bundesagentur fÃ¼r Arbeit job board: keyword search across ALL German employers
+#   smartrecruiters -> jobs.smartrecruiters.com/<board>      personio -> <board>.jobs.personio.de
+#   greenhouse      -> boards.greenhouse.io/<board>          lever    -> jobs.lever.co/<board>
+#   ashby           -> jobs.ashbyhq.com/<board>              careers_page -> any site via Playwright
+sources:
+  # --- Arbeitsagentur keyword feeds. Keep queries short (one term works best; multi-word queries return
+  #     far fewer hits); the `keywords` filter above narrows them to your field.
+  #     offer_type: job | internship_trainee | apprenticeship (omit = all; theses are filed under both).
+  - {type: arbeitsagentur, name: "Abschlussarbeit", query: "Abschlussarbeit", where: Deutschland, published_within_days: 45, max_results: 500}
+  - {type: arbeitsagentur, name: "Masterarbeit", query: "Masterarbeit", where: Deutschland, published_within_days: 45, max_results: 300}
+  - {type: arbeitsagentur, name: "Bachelorarbeit", query: "Bachelorarbeit", where: Deutschland, published_within_days: 45, max_results: 100}
+  - {type: arbeitsagentur, name: "Thesis", query: "Thesis", where: Deutschland, published_within_days: 45, max_results: 200}
+  - {type: arbeitsagentur, name: "Praktikum Informatik", query: "Praktikum Informatik", where: Deutschland, offer_type: internship_trainee, published_within_days: 45, max_results: 300}
+  - {type: arbeitsagentur, name: "Praktikum Software", query: "Praktikum Softwareentwicklung", where: Deutschland, offer_type: internship_trainee, published_within_days: 45, max_results: 200}
+  - {type: arbeitsagentur, name: "Trainee IT", query: "Trainee IT", where: Deutschland, published_within_days: 45, max_results: 200}
+  - {type: arbeitsagentur, name: "Graduate Program", query: "Graduate Program", where: Deutschland, published_within_days: 45, max_results: 100}
+
+  # --- Company boards with German offices
+  - {type: smartrecruiters, board: BoschGroup, company: Bosch, country: de, max_results: 800}
+  - {type: smartrecruiters, board: Continental, company: Continental, country: de}
+  - {type: smartrecruiters, board: DeliveryHero, company: Delivery Hero, country: de}
+  - {type: greenhouse, board: celonis, company: Celonis}
+  - {type: greenhouse, board: helsing, company: Helsing}
+  - {type: greenhouse, board: n26, company: N26}
+  - {type: greenhouse, board: sumup, company: SumUp}
+  - {type: ashby, board: parloa, company: Parloa}
+  - {type: personio, board: personio, company: Personio}

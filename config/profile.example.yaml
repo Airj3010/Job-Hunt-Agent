@@ -1,0 +1,46 @@
+# Copy to config/profile.yaml and fill in. The agents only use facts from here and your resume.
+salutation: ""                 # Anrede, e.g. "Herr" / "Frau" / "Divers" (leave empty to be asked)
+name: Your Name
+first_name: Your
+last_name: Name
+email: you@example.com
+phone: "+49 151 00000000"
+location: München, Germany
+linkedin: https://www.linkedin.com/in/you
+github: https://github.com/you
+portfolio: ""
+
+# Studies — used to judge thesis / internship / trainee eligibility and to fill those forms
+university: Technische Universität München
+degree_program: M.Sc. Informatik
+degree_level: Master         # Bachelor | Master
+current_semester: 3
+enrolled_student: true       # Werkstudent, Pflichtpraktikum and most theses require enrollment
+expected_graduation: "2027-09"
+thesis_period: "6 months from April 2027"
+earliest_start_date: "2027-04-01"
+internship_duration_months: 6
+
+# Languages & work permit (common German application questions)
+german_level: B1             # A1..C2 / native
+english_level: C1
+work_authorization: "Residence permit for studies (§16b AufenthG); work allowed per student rules"
+requires_sponsorship: "No for internships/thesis; yes for full-time after graduation"
+willing_to_relocate: true
+salary_expectation: ""       # Gehaltsvorstellung; leave empty to have the agent flag it for you
+how_did_you_hear: "Company careers page"
+
+# Files the prefill agent may upload besides your resume (paths relative to this project or absolute)
+documents:
+  transcript: data/transcript.pdf          # Notenspiegel / Zeugnisse
+  enrollment_certificate: data/enrollment.pdf   # Immatrikulationsbescheinigung
+  certificates: ""
+  cover_letter: ""
+
+# Voluntary EEO answers. Leave empty and the agent picks "decline to answer".
+eeo:
+  gender: ""
+
+# Canned answers to questions you get often (reused verbatim where they fit).
+answers:
+  why_looking: ""

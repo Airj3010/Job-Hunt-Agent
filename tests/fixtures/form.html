@@ -1,0 +1,20 @@
+<!doctype html>
+<html><body>
+<form>
+  <label for="fn">First name *</label><input id="fn" name="first_name" required>
+  <label>Email <input type="email" name="email"></label>
+  <input aria-label="Phone" name="phone">
+  <label for="exp">Years of experience</label>
+  <select id="exp"><option></option><option>0-1</option><option>2-4</option><option>5+</option></select>
+  <fieldset><legend>Do you require sponsorship?</legend>
+    <label><input type="radio" name="spons" value="yes"> Yes</label>
+    <label><input type="radio" name="spons" value="no" style="opacity:0;position:absolute"> No</label>
+  </fieldset>
+  <label for="why">Why us?</label><textarea id="why"></textarea>
+  <label for="cv">Resume/CV</label><input id="cv" type="file" style="display:none">
+  <div class="file-upload"><div class="upload-label">Cover Letter</div>
+    <div class="button-container"><label><input id="cover_letter" type="file" class="visually-hidden">Attach</label></div></div>
+  <input type="hidden" name="csrf" value="x">
+  <button type="submit">Submit application</button>
+</form>
+</body></html>
